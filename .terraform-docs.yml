@@ -4,7 +4,7 @@
 # terraform-docs markdown . --recursive --output-file test.md
 
 formatter: markdown
-version: "0.16"
+version: "0.20"
 footer-from: ""
 header-from: main.tf
 #output:
@@ -51,11 +51,11 @@ content: |-
 
   ```hcl
   module "example" {
-  {{"    " -}} source = "notablehealth/<module-name>/google"
+  {{"    " -}} source = "wisk-aero-oss/<module-name>/google"
   {{"    " -}} # Recommend pinning every module to a specific version
   {{"    " -}} # version = "x.x.x"
-  {{- if .Module.RequiredInputs }}
-    {{"\n    " -}} # Required variables
+  {{- if .Module.RequiredInputs -}}
+    {{"\n    "}}# Required variables
     {{- range .Module.RequiredInputs }}
       {{"    " -}}{{ .Name }} ={{ .GetValue }}
     {{- end }}

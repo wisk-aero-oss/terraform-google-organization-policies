@@ -1,18 +1,27 @@
 
-<!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
-# terraform-google-module-template
+<!-- BEGIN_TF_DOCS -->
+# terraform-google-organization-policies
 
-[![Releases](https://img.shields.io/github/v/release/notablehealth/terraform-google-module-template)](https://github.com/notablehealth/terraform-google-module-template/releases)
+[![Releases](https://img.shields.io/github/v/release/wisk-aero-oss/terraform-google-organization-policies)](https://github.com/wisk-aero-oss/terraform-google-organization-policies/releases)
 
-[Terraform Module Registry](https://registry.terraform.io/modules/notablehealth/module-template/google)
+[Terraform Module Registry](https://registry.terraform.io/modules/wisk-aero-oss/organization-policies/google)
 
-Template for creating a Terraform module for Google
+Terraform module to manage GCP Organization Policy Constraints
 
-## Features
+## Google Documentation
 
-- base terraform files
-- pre-commit setup
-- GitHub actions setup
+- [Organization Overview](https://cloud.google.com/resource-manager/docs/organization-policy/overview)
+- [Organization policy constraints][constraintDocumentation]
+
+``` bash
+gcloud org-policies describe
+gcloud org-policies list --show-unset
+gcloud org-policies list-custom-constraints
+gcloud org-policies set-custom-constraint CONSTRAINT_PATH
+gcloud resource-manager org-policies list --show-unset
+```
+
+[constraintDocumentation]: https://cloud.google.com/resource-manager/docs/organization-policy/org-policy-constraints
 
 ## Usage
 
@@ -20,9 +29,12 @@ Basic usage of this module is as follows:
 
 ```hcl
 module "example" {
-    source = "notablehealth/<module-name>/google"
+    source = "wisk-aero-oss/<module-name>/google"
     # Recommend pinning every module to a specific version
     # version = "x.x.x"
+    # Required variables
+        constraint =
+        rules =
 }
 ```
 
@@ -35,7 +47,9 @@ module "example" {
 
 ## Providers
 
-No providers.
+| Name | Version |
+|------|---------|
+| <a name="provider_google"></a> [google](#provider\_google) | 7.1.1 |
 
 ## Modules
 
@@ -43,19 +57,28 @@ No modules.
 
 ## Resources
 
-No resources.
+| Name | Type |
+|------|------|
+| [google_org_policy_policy.policy_boolean](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/org_policy_policy) | resource |
+| [google_org_policy_policy.policy_list](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/org_policy_policy) | resource |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_sample_input"></a> [sample\_input](#input\_sample\_input) | Simple string variable | `string` | `"sample"` | no |
+| <a name="input_constraint"></a> [constraint](#input\_constraint) | The constraint to be applied | `string` | n/a | yes |
+| <a name="input_inherit_from_parent"></a> [inherit\_from\_parent](#input\_inherit\_from\_parent) | Determines the inheritance behavior for this policy (only supported on list constraints) | `bool` | `"false"` | no |
+| <a name="input_policy_root"></a> [policy\_root](#input\_policy\_root) | Resource hierarchy node to apply the policy to: can be one of `organization`, `folder`, or `project`. | `string` | `"organization"` | no |
+| <a name="input_policy_root_id"></a> [policy\_root\_id](#input\_policy\_root\_id) | The policy root id, either of organization\_id, folder\_id or project\_id | `string` | `null` | no |
+| <a name="input_policy_type"></a> [policy\_type](#input\_policy\_type) | The constraint type to work with (either 'boolean' or 'list') | `string` | `"list"` | no |
+| <a name="input_rules"></a> [rules](#input\_rules) | List of rules per policy. Up to 10. | <pre>list(object(<br/>    {<br/>      enforcement = bool<br/>      allow       = optional(list(string), [])<br/>      deny        = optional(list(string), [])<br/>      conditions = optional(list(object(<br/>        {<br/>          description = string<br/>          expression  = string<br/>          title       = string<br/>          location    = string<br/>        }<br/>      )), [])<br/>    }<br/>  ))</pre> | n/a | yes |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
-| <a name="output_sample_output"></a> [sample\_output](#output\_sample\_output) | output value description |
+| <a name="output_constraint"></a> [constraint](#output\_constraint) | Policy Constraint Identifier without constraints/ prefix |
+| <a name="output_policy_root"></a> [policy\_root](#output\_policy\_root) | Policy Root in the hierarchy for the given policy |
+| <a name="output_policy_root_id"></a> [policy\_root\_id](#output\_policy\_root\_id) | Project Root ID at which the policy is applied |
 
-
-<!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
+<!-- END_TF_DOCS -->
