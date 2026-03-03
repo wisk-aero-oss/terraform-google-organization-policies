@@ -2,7 +2,7 @@
 ### NOTE: Constraint names cannot be reused after they have been deleted
 
 # gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
-# gcloud org-policies describe-custom-constraint CONSTRAINT_NAME --organization=ORGANIZATION_ID 
+# gcloud org-policies describe-custom-constraint CONSTRAINT_NAME --organization=ORGANIZATION_ID
 # gcloud org-policies list --organization=ORGANIZATION_ID
 # gcloud org-policies list --folder=FOLDER_ID
 # gcloud org-policies describe CONSTRAINT --folder=FOLDER_ID

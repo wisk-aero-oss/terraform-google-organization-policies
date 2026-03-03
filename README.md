@@ -34,7 +34,6 @@ module "example" {
     # version = "x.x.x"
     # Required variables
         constraint =
-        rules =
 }
 ```
 
@@ -59,6 +58,8 @@ No modules.
 
 | Name | Type |
 |------|------|
+| [google_org_policy_custom_constraint.self](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/org_policy_custom_constraint) | resource |
+| [google_org_policy_policy.bool](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/org_policy_policy) | resource |
 | [google_org_policy_policy.policy_boolean](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/org_policy_policy) | resource |
 | [google_org_policy_policy.policy_list](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/org_policy_policy) | resource |
 
@@ -67,11 +68,15 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_constraint"></a> [constraint](#input\_constraint) | The constraint to be applied | `string` | n/a | yes |
+| <a name="input_custom_constraint"></a> [custom\_constraint](#input\_custom\_constraint) | Custom Constraint definition | <pre>object({<br/>    action_type    = string<br/>    condition      = string<br/>    description    = string<br/>    display_name   = string<br/>    method_types   = optional(list(string), ["CREATE", "UPDATE"])<br/>    resource_types = list(string)<br/>  })</pre> | `null` | no |
+| <a name="input_custom_constraint_prefix"></a> [custom\_constraint\_prefix](#input\_custom\_constraint\_prefix) | Prefix to add to custom constraint names to avoid conflicts since constraint names cannot be reused after deletion. | `string` | `""` | no |
+| <a name="input_custom_constraint_suffix"></a> [custom\_constraint\_suffix](#input\_custom\_constraint\_suffix) | Suffix to add to custom constraint names to avoid conflicts since constraint names cannot be reused after deletion. | `string` | `""` | no |
 | <a name="input_inherit_from_parent"></a> [inherit\_from\_parent](#input\_inherit\_from\_parent) | Determines the inheritance behavior for this policy (only supported on list constraints) | `bool` | `"false"` | no |
+| <a name="input_organization_id"></a> [organization\_id](#input\_organization\_id) | Organization ID | `string` | `""` | no |
 | <a name="input_policy_root"></a> [policy\_root](#input\_policy\_root) | Resource hierarchy node to apply the policy to: can be one of `organization`, `folder`, or `project`. | `string` | `"organization"` | no |
 | <a name="input_policy_root_id"></a> [policy\_root\_id](#input\_policy\_root\_id) | The policy root id, either of organization\_id, folder\_id or project\_id | `string` | `null` | no |
 | <a name="input_policy_type"></a> [policy\_type](#input\_policy\_type) | The constraint type to work with (either 'boolean' or 'list') | `string` | `"list"` | no |
-| <a name="input_rules"></a> [rules](#input\_rules) | List of rules per policy. Up to 10. | <pre>list(object(<br/>    {<br/>      enforcement = bool<br/>      allow       = optional(list(string), [])<br/>      deny        = optional(list(string), [])<br/>      conditions = optional(list(object(<br/>        {<br/>          description = string<br/>          expression  = string<br/>          title       = string<br/>          location    = string<br/>        }<br/>      )), [])<br/>    }<br/>  ))</pre> | n/a | yes |
+| <a name="input_rules"></a> [rules](#input\_rules) | List of rules per policy. Up to 10. | <pre>list(object(<br/>    {<br/>      enforcement = bool<br/>      allow       = optional(list(string), [])<br/>      deny        = optional(list(string), [])<br/>      conditions = optional(list(object(<br/>        {<br/>          description = string<br/>          expression  = string<br/>          title       = string<br/>          location    = string<br/>        }<br/>      )), [])<br/>    }<br/>  ))</pre> | `[]` | no |
 
 ## Outputs
 

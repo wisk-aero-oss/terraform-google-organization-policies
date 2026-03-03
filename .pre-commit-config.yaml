@@ -9,7 +9,7 @@
 # npm install -g markdown-link-check
 repos:
 - repo: https://github.com/antonbabenko/pre-commit-terraform
-  rev: v1.100.0
+  rev: v1.105.0
   hooks:
     #- id: infracost_breakdown
     - id: terraform_fmt
