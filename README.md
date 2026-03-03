@@ -59,7 +59,7 @@ No modules.
 | Name | Type |
 |------|------|
 | [google_org_policy_custom_constraint.self](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/org_policy_custom_constraint) | resource |
-| [google_org_policy_policy.bool](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/org_policy_policy) | resource |
+| [google_org_policy_policy.custom](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/org_policy_policy) | resource |
 | [google_org_policy_policy.policy_boolean](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/org_policy_policy) | resource |
 | [google_org_policy_policy.policy_list](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/org_policy_policy) | resource |
 

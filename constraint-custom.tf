@@ -27,7 +27,7 @@ resource "google_org_policy_custom_constraint" "self" {
 ###-----------------------------------
 ### Use a custom constraint
 ###-----------------------------------
-resource "google_org_policy_policy" "bool" {
+resource "google_org_policy_policy" "custom" {
   count = var.policy_type == "custom" && var.custom_constraint == null && var.organization_id != null ? 1 : 0
 
   name = "organizations/${var.organization_id}/policies/custom.${var.custom_constraint_prefix}${var.constraint}${var.custom_constraint_suffix}"
